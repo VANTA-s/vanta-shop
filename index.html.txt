@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VANTA | Premium Streetwear</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a href="#" class="vanta-brand" aria-label="VANTA">
+  <svg class="vanta-symbol" viewBox="0 0 200 150"
+       xmlns="http://www.w3.org/2000/svg">
+    <path d="M5 5 H53 L100 66 L147 5 H195 L100 145 Z
+             M39 21 L100 111 L161 21 H143 L100 85 L57 21 Z"
+          fill="white" fill-rule="evenodd"/>
+    <path d="M65 21 H99 L126 55 L153 21 H180 L126 91 Z"
+          fill="white"/>
+    <path d="M84 21 H101 L126 51 L145 29 H128 L126 32 Z"
+          fill="#080808"/>
+  </svg>
+  <span>VANTA</span>
+</a>
+</header>
+
+<section class="hero" id="home">
+  <p>VANTA — COLLECTION 001</p>
+  <h1>LESS NOISE.<br><span>MORE PRESENCE.</span></h1>
+  <a href="#shop" class="main-button">ODKRYJ KOLEKCJĘ ↘</a>
+</section>
+
+<section class="shop" id="shop">
+  <p class="subtitle">OUR PRODUCTS</p>
+  <h2>THE COLLECTION.</h2>
+
+  <div class="products">
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800" alt="Bluza streetwear">
+      <h3>VANTA CORE HOODIE</h3>
+      <p>179 zł</p>
+      <select class="size">
+        <option value="">Wybierz rozmiar</option>
+        <option>S</option>
+        <option>M</option>
+        <option>L</option>
+        <option>XL</option>
+      </select>
+      <button class="add" data-name="VANTA CORE HOODIE" data-price="179">DODAJ DO KOSZYKA</button>
+    </article>
+
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800" alt="Koszulka streetwear">
+      <h3>VANTA ESSENTIAL TEE</h3>
+      <p>99 zł</p>
+      <select class="size">
+        <option value="">Wybierz rozmiar</option>
+        <option>S</option>
+        <option>M</option>
+        <option>L</option>
+        <option>XL</option>
+      </select>
+      <button class="add" data-name="VANTA ESSENTIAL TEE" data-price="99">DODAJ DO KOSZYKA</button>
+    </article>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <p>VANTA®</p>
+  <h2>BUILT DIFFERENT.</h2>
+  <span>PREMIUM STREETWEAR — EST. 2026</span>
+</section>
+
+<footer>
+  <h2>VANTA®</h2>
+  <p>PREMIUM STREETWEAR</p>
+  <small>© 2026 VANTA</small>
+</footer>
+
+<div class="cart" id="cart">
+  <button id="closeCart">✕</button>
+  <h2>TWÓJ KOSZYK</h2>
+  <div id="cartItems"></div>
+  <h3>RAZEM: <span id="total">0</span> zł</h3>
+  <button id="orderButton">ZŁÓŻ ZAMÓWIENIE</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

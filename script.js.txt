@@ -1,0 +1,80 @@
+let cart = [];
+
+const cartElement = document.getElementById("cart");
+
+function renderCart() {
+  const items = document.getElementById("cartItems");
+
+  items.innerHTML = "";
+
+  let total = 0;
+
+  cart.forEach((product, index) => {
+    total += product.price;
+
+    items.innerHTML += `
+      <div class="cart-item">
+        <strong>${product.name}</strong>
+        <p>Rozmiar: ${product.size}</p>
+        <p>${product.price} zł</p>
+        <button onclick="removeItem(${index})">Usuń</button>
+      </div>
+    `;
+  });
+
+  document.getElementById("total").textContent = total;
+  document.getElementById("count").textContent = cart.length;
+}
+
+document.querySelectorAll(".add").forEach(button => {
+  button.addEventListener("click", () => {
+    const product = button.closest(".product");
+    const size = product.querySelector(".size").value;
+
+    if (!size) {
+      alert("Wybierz rozmiar!");
+      return;
+    }
+
+    cart.push({
+      name: button.dataset.name,
+      price: Number(button.dataset.price),
+      size: size
+    });
+
+    renderCart();
+    alert("Dodano do koszyka!");
+  });
+});
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  renderCart();
+}
+
+document.getElementById("cartButton").onclick = () => {
+  cartElement.classList.add("open");
+};
+
+document.getElementById("closeCart").onclick = () => {
+  cartElement.classList.remove("open");
+};
+
+document.getElementById("orderButton").onclick = () => {
+  if (cart.length === 0) {
+    alert("Twój koszyk jest pusty!");
+    return;
+  }
+
+  let order = cart.map(p =>
+    `${p.name} | Rozmiar: ${p.size} | ${p.price} zł`
+  ).join("\n");
+
+  alert(
+    "Podsumowanie zamówienia:\n\n" +
+    order +
+    "\n\nRazem: " +
+    cart.reduce((sum, p) => sum + p.price, 0) +
+    " zł\n\nTo wersja demonstracyjna. Zamówienie nie zostało wysłane."
+  );
+};
